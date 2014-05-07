@@ -1,4 +1,4 @@
-When writing JavaScript tests, it is common to write them according to a specific testing API that defines Suites, Tests, and other aspects of testing infrastructure. These testing APIs are known as **test interfaces**. Intern currently comes with support for 3 different test interfaces: TDD, BDD, and object. Internally, all interfaces generate the same testing structures, so you can use whichever interface you feel matches your preference and coding style. Examples of each tests using each of these interfaces can be found [below](#example-tests).
+When writing JavaScript tests, it is common to write them according to a specific testing API that defines Suites, Tests, and other aspects of testing infrastructure. These testing APIs are known as **test interfaces**. Intern currently comes with support for 4 different test interfaces: TDD, BDD, object, and Cucumber. Internally, all interfaces generate the same testing structures, so you can use whichever interface you feel matches your preference and coding style. Examples of each tests using each of these interfaces can be found [below](#example-tests).
 
 ## Assertions
 
@@ -138,6 +138,68 @@ define([
 You can also try [use.js](https://github.com/tbranyen/use.js).
 
 (Of course, it is strongly recommended that you upgrade your code to use AMD so that this is not necessary.)
+
+## Cucumber Tests
+
+A cucumber test suite has two parts: a non-JavaScript feature file, and a function containing support code. The feature file describes the test, and the support code provides the implementation. More specifically, the support function contains hooks and step definitions that are registered with the Cucumber runner when the test starts, and that are called as various elements of the feature file are processed. More information about Cucumber testing in general is available at the [Cucumber wiki](https://github.com/cucumber/cucumber/wiki). Details about the JavaScript runner are at the [Cucumber.js project page](https://github.com/cucumber/cucumber-js).
+
+Requiring the `cucumber` interface loads a function that registers an Intern suite and tests based on Gherkin feature text and a support function. The `cucumber` interface can be used as an AMD plugin and passed the location of the feature file, or it can be required as a standard module and the feature can be passed in as a string parameter.
+
+```js
+define([ 'intern!cucumber' ], function (registerSupport) {
+	var myFeature = '...';
+	registerSupport(function () { ... }, myFeature);
+});
+
+vs
+
+define([ 'intern!cucumber!tests/features/myFeature' ], function (registerSupport) {
+	registerSupport(function () { ... });
+});
+```
+
+Cucumber tests are always asynchronous. All support function step definitions are passed a callback as their final argument, and the step must call this callback for testing to proceed.
+
+```js
+registerSupport(function() {
+	this.Given('step $x', function (x, callback) {
+		// do stuff
+		callback();
+	});
+});
+```
+
+Any synchronous exceptions thrown in a step definition (such as from a failing assertion) will be caught by the test runner and result in a failing test. For steps that involve asynchronous calls, a `assert` convenience function is available that makes managing assertions a bit easier. It accepts the cucumber callback and a function and returns a new function. When the assertion function is called, it calls the original function and then the cucumber callback, marking the test as failed if any exceptions are thrown.
+
+```js
+registerSupport(function() {
+	this.Then('step $x', function (x, callback) {
+		asyncFunction(x).then(this.assert(callback, function (x) {
+			assert.equal(x.foo1, 'bar1');
+			assert.equal(x.foo2, 'bar2');
+		}));
+	});
+});
+
+vs
+
+registerSupport(function() {
+	this.Then('step $x', function (x, callback) {
+		asyncFunction(x).then(function (x) {
+			try {
+				assert.equal(x.foo1, 'bar1');
+				assert.equal(x.foo2, 'bar2');
+				callback();
+			}
+			catch (error) {
+				callback.fail(error);
+			}
+		}));
+	});
+});
+
+```
+
 
 ## Example Tests
 
@@ -348,6 +410,58 @@ define([
 	});
 });
 ```
+
+###Cucumber
+
+The feature, in file `tests/features/demo.feature`:
+
+```cucumber
+Feature: demo
+	Background:
+		Given a new request
+
+	Scenario: request a URL
+		When url http://xxxx is requested
+		Then the result url should be http://xxx
+			And the result data should contain "next-generation"
+```
+
+The test:
+
+```js
+define([
+	'intern!cucumber!tests/features/demo',
+	'intern/chai!assert',
+	'../Request'
+], function (registerSupport, assert, Request) {
+	registerSupport(function () {
+		this.Given('a new request', function (callback) {
+			this.request = new Request();
+			callback();
+		});
+
+		this.When('url $url is requested', function(url, callback) {
+			request.getUrl(url).then(function (result) {
+				this.result = result;
+				callback();
+			}, function (error) {
+				callback.fail(error);
+			});
+		});
+
+		this.Then('the result url should be $url', function(url, callback) {
+			assert.equal(this.result.url, url, 'Result URL should be requested URL');
+			callback();
+		});
+
+		this.Then('the result data should contain "$value"', function(value, callback) {
+			assert.isTrue(this.result.data.indexOf(value) > -1, 'Result data should contain term "' + value + '"');
+			callback();
+		});
+	});
+});
+```
+
 
 ###Functional
 ```js
