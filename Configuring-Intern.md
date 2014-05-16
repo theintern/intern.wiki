@@ -29,13 +29,18 @@ Note that version numbers must be strings if using Sauce Labs.</td>
 
 <tr>
 <th scope="row"><code>excludeInstrumentation</code><br>(none)</th>
-<td>A regular expression that matches the path-part of URLs (starting from the end of <code>proxyUrl</code>, excluding any trailing slash) that should not be instrumented during testing. Use this to exclude dependencies from being reported in your code coverage results. (Intern code—that is, anything that loads from <code>{{proxyUrl}}/__intern/</code>—is always excluded from code coverage results.)<br>
+<td>A regular expression that matches the path-part of URLs (starting from the end of <code>proxyUrl</code>, excluding any trailing slash) that should not be instrumented during testing. Use this to exclude dependencies from being reported in your code coverage results. (Intern code—that is, anything that loads from <code>{{proxyUrl}}/&#95;&#95;intern/</code>—is always excluded from code coverage results.)<br>
 <br>As an example, <code>excludeInstrumentation: /^(?:dojo|jquery|sencha)\//</code> would prevent any code in the <code>dojo</code>, <code>jquery</code>, and <code>sencha</code> packages from being included in code coverage analysis.</td>
 </tr>
 
 <tr>
 <th scope="row"><code>functionalSuites</code><br>(empty array)</th>
 <td>An array of module IDs corresponding to individual functional test suites that you want to execute when running Intern. Functional tests are different from unit tests because they are executed on the server, not the client, so are only available when using <code>runner.js</code>.</td>
+</tr>
+
+<tr>
+<th scope="row"><code>grep</code><br>/./</th>
+<td>A regular expression that matches the IDs of tests that should be run. This option filters both unit and functional tests. This value will be overridden if a `grep` option is provided on the command line.</td>
 </tr>
 
 <tr>
@@ -50,7 +55,7 @@ Default baseUrl in browser is <code>internDir + '../../'</code><br><br>
   map: { intern: {
     dojo: 'intern/node_modules/dojo',
     chai: 'intern/node_modules/chai/chai'
-  }, '*': {
+  }, '&#42;': {
     'intern/dojo': 'intern/node_modules/dojo'
   } }
 }</code></pre></th>
