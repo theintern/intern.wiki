@@ -24,6 +24,12 @@ The following reporters are included in a standard Intern installation and can b
 </tr>
 
 <tr>
+<th scope="row">json</th>
+<td>client (Node.js), runner</td>
+<td>This reporter outputs runner status messages (suite start/end, test pass/fail, etc.) to the console as JSON strings.</td>
+</tr>
+
+<tr>
 <th scope="row">lcov</th>
 <td>client (Node.js), runner</td>
 <td>This reporter generates an <code>lcov.info</code> from collated coverage data.</td>
