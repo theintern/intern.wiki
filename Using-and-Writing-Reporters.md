@@ -26,8 +26,7 @@ The following reporters are included in a standard Intern installation and can b
 <tr>
 <th scope="row">json</th>
 <td>client (Node.js), runner</td>
-<td>This reporter outputs runner status messages (suite start/end, test pass/fail, etc.) to the console as JSON strings.</td>
-</tr>
+<td>This reporter outputs runner status messages (suite start/end, test pass/fail, etc.) to stdout as JSON strings. All other Intern output is redirected to stderr. The JSON output is intended for consumption by other tools, such as Intern's grunt task.</tr>
 
 <tr>
 <th scope="row">lcov</th>
