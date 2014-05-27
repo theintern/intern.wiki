@@ -54,6 +54,12 @@ The following reporters are included in a standard Intern installation and can b
 </tr>
 </table>
 
+<tr>
+<th scope="row">xml</th>
+<td>client (Node.js), runner</td>
+<td>This reporter outputs test result information to the console in a JUnit-compatible XML format. It conforms to the XSD used by [Jenkins](https://svn.jenkins-ci.org/trunk/hudson/dtkit/dtkit-format/dtkit-junit-model/src/main/resources/com/thalesgroup/dtkit/junit/model/xsd/junit-4.xsd).</td>
+</tr>
+
 # Custom reporters
 
 If none of the built-in reporters provide the information you need, you can write a custom reporter and reference it using an absolute module ID (i.e. `myProject/tests/customReporter`). The reporter itself is a single JavaScript object that uses topic names as keys and functions as values:
