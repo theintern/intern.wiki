@@ -1,82 +1,36 @@
-*This information is obsolete as of Intern 1.3. You may set `loader.baseUrl` to any value in Intern 1.3, which enables you to use arbitrary directory structures.*
+When creating tests for an application, as opposed to developing tests for a reusable component library like Dojo, we recommend placing the tests in a location that is outside of the normal source code tree rather than inside the code package directory. Doing so provides the following benefits:
 
-When integrating Intern with an existing project, or when starting a new project, it’s useful to understand which directory structures are suitable for use with Intern and which structures will need to be modified to conform to the way Intern works. The only structural restriction is that the entire project, including all dependencies, need to be accessible from the directory located two levels above the Intern directory.
+1. Production deployments are simplified by eliminating the need to exclude tests during the build process.
+2. The risk of accidental disclosure of security-sensitive information stored inside test files is eliminated, as data related to testing is never part of the directory structure that is exposed by production Web servers.
 
-## Valid structures
+The tests directory should ideally be subdivided into three to four subdirectories:
 
-1. Entire application in root directory, Intern installed in root
+* `functional`: Functional test modules
+* `support`: Testing support files: utility modules, mock data, custom reporters, custom interfaces, etc.
+* `system` (optional): A separate set of system integration tests that do not correspond directly to individual application modules
+* `unit`: Unit test modules
 
-   ```
-   /
-     app/
-     depA/
-     node_modules/
-       intern/
-   ```
+The directory structure within the `functional` and `unit` tests directories should match the directory structure of the main application package so that it is easy to associate tests with their corresponding source code. Following these rules, a recommended directory structure might look like this:
 
-2. Application & dependencies in subdirectory of root directory, Intern installed in root
-
-   ```
-   /
-     src/
-       app/
-       depA/
-     node_modules/
-       intern/
-   ```
-
-   (or)
-
-   ```
-   /
-     project/
-       src/
-         app/
-         depA/
-     node_modules/
-       intern/
-   ```
-
-3. Application in root, dependencies in a subdirectory, Intern installed in root
-
-   ```
-   /
-     app/
-     bower_components/
-       depA/
-     node_modules/
-       intern/
-   ```
-
-4. Intern installed globally, referenced as symlink from the root
-
-   ```
-   /
-     app/
-     depA/
-     node_modules/
-       intern/ -> /usr/local/lib/nodejs/node_modules/intern
-   ```
-
-## Invalid structures
-
-1. Intern installed inside application directory, dependencies siblings of the application directory
-
-   ```
-   /
-     app/
-       node_modules/
-         intern/
-     depA/
-   ```
-
-2. Application in root, Intern installed inside a subdirectory
-
-   ```
-   /
-     app/
-     depA/
-     support/
-       node_modules/
-         intern/
-   ```
+```text
+/
+	src/
+		app/
+			widgets/
+				foo.js
+		index.html
+	tests/
+		functional/
+			widgets/
+				foo.js
+		support/
+			mockStore.js
+		system/
+			projectLifecycle.js
+		unit/
+			widgets/
+				foo.js
+	node_modules/
+		intern/
+	package.json
+```
