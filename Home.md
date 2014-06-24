@@ -23,5 +23,6 @@ Welcome to the Intern documentation! If you can’t find what you are looking fo
 
 * [[Using Custom Arguments and Configuration Properties]]
 * [[Travis CI integration]]
-* [Jenkins CI integration](https://hellinterface.wordpress.com/javascript/theintern/theintern-and-jenkins-integration-part1/) (third-party blog)
+* [[Jenkins CI integration]]
+* [[TeamCity CI integration]]
 * [[Working On Intern]]

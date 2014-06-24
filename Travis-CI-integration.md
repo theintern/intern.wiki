@@ -1,26 +1,17 @@
-Intern is designed to easily integrate with the [Travis CI](http://travis-ci.org/) continuous integration service. In order to enable Travis CI for your project, you must first create a `.travis.yml` in your repository root that will load and execute Intern. For a typical project using Sauce Labs, it should look like this:
+Intern is designed to easily integrate with the [Travis CI](http://travis-ci.org/) continuous integration service. In order to enable Travis CI for your project, you must first create a `.travis.yml` in your repository root that will load and execute Intern. For a typical project using BrowserStack, it should look like this:
 
 ```yaml
 language: node_js
 node_js:
-  - 0.8
+  - 0.10
 env:
   global:
-    # Sauce Labs are OK with this and it is currently necessary to expose this information for testing pull requests;
-    # please get your own free key if you want to test yourself
-    - SAUCE_USERNAME: username
-    - SAUCE_ACCESS_KEY: access-key
-# This extra install section is only necessary if your project has already installed AMD dependencies like Dojo using
-# npm, since AMD path resolution does not follow Node.js path resolution rules but npm does not know this
-install:
-  - npm install
-  - cd node_modules/intern
-  - npm install --production
-  - cd ../..
-script: node node_modules/intern/runner.js config=tests/intern
+    - BROWSERSTACK_USERNAME: username
+    - BROWSERSTACK_ACCESS_KEY: access-key
+script: node_modules/.bin/intern-runner config=tests/intern
 ```
 
-If you are not OK exposing your Sauce Labs username and access key, you may use [secure environment variables](http://about.travis-ci.org/docs/user/build-configuration/#Secure-environment-variables) to encrypt them (`travis encrypt "SAUCE_USERNAME=username SAUCE_ACCESS_KEY=access-key"`). However, this will mean that pull requests are no longer tested.
+If you are not OK exposing your BrowserStack username and access key, you may use [secure environment variables](http://about.travis-ci.org/docs/user/build-configuration/#Secure-environment-variables) to encrypt them (`travis encrypt "BROWSERSTACK_USERNAME=username BROWSERSTACK_ACCESS_KEY=access-key"`). However, this will mean that pull requests are no longer tested.
 
 Once you have a Travis configuration, you just need to actually start the thing:
 
