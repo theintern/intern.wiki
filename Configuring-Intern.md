@@ -14,7 +14,7 @@ Intern configuration occurs through a single AMD module. If in a node.js environ
 * [proxyUrl](#user-content-proxyUrl)
 * [reporters](#user-content-reporters)
 * [suites](#user-content-suites)
-* [tunnel](#user-content-tunnel)
+* [tunnel](#user-content-tunnel) *(New in Intern 2.0)*
 * [useLoader](#user-content-useLoader)
 * [webdriver](#user-content-webdriver)
 
@@ -118,7 +118,7 @@ An array of module IDs corresponding to individual unit test suites that you wan
 
 #### tunnel
 
-The string name of the WebDriver tunnel class to use when using `runner.js`. This must be the name of a tunnel class supplied by [Dig Dug](http://github.com/theintern/digdug).
+The string name of the [Dig Dug](https://theintern.github.io/digdug/) WebDriver tunnel class to use when using `runner.js`. Use 'NullTunnel' to connect to a WebDriver server (e.g., Selenium standalone, ChromeDriver) running on localhost.
 
 *Default:* `'SauceLabsTunnel'`
 
