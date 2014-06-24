@@ -13,6 +13,7 @@ Welcome to the Intern documentation! If you can’t find what you are looking fo
 
 ### Intermediate topics
 
+* [[Running your own WebDriver server]]
 * [[Using and Writing Reporters]]
 * [[Using Intern with Alternative AMD Loaders (like RequireJS)]]
 * [[Using Intern with Grunt]]
