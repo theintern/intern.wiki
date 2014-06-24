@@ -4,20 +4,6 @@ Intern configuration occurs through a single AMD module. If in a node.js environ
 
 ## Configuration Options
 
-* [capabilities](#user-content-capabilities)
-* [environments](#user-content-environments)
-* [excludeInstrumentation](#user-content-excludeInstrumentation)
-* [functionalSuites](#user-content-functionalSuites)
-* [loader](#user-content-loader)
-* [maxConcurrency](#user-content-maxConcurrency)
-* [proxyPort](#user-content-proxyPort)
-* [proxyUrl](#user-content-proxyUrl)
-* [reporters](#user-content-reporters)
-* [suites](#user-content-suites)
-* [tunnel](#user-content-tunnel) *(New in Intern 2.0)*
-* [useLoader](#user-content-useLoader)
-* [webdriver](#user-content-webdriver)
-
 #### capabilities
 
 The default desired capabilities for all environments being tested. These capabilities can be overridden per-environment in the `environments` array. See [Selenium DesiredCapabilities](https://code.google.com/p/selenium/wiki/DesiredCapabilities) for standard Selenium capabilities; specific services such as Sauce Labs may allow additional optional capabilities to be specified. The `name` capability will be filled in with the module ID of the configuration file being used. The `build` capability will be filled in with the current commit ID from the `TRAVIS_COMMIT` environment variable automatically, if it exists.
