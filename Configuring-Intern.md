@@ -1,5 +1,7 @@
 Intern configuration occurs through a single AMD module. If in a node.js environment, the *module identifier* of this file is specified using the `config` command-line argument; if in a browser environment, this is specified using the `config` URL parameter. For an example of a working Intern configuration, you may look at the included [example configuration file](https://github.com/theintern/intern/blob/master/tests/example.intern.js).
 
+**Note that option names have been renamed or removed in Intern 2.** See [Changes from Intern 1](#user-content-changes-from-intern-1) for more information.
+
 ## Configuration Options
 
 * [capabilities](#user-content-capabilities)
@@ -150,3 +152,13 @@ The WebDriver tunnel classes (given in [tunnel](#user-content-tunnel)) provide d
 `username` and `accessKey` are used by the service tunnel class. Each tunnel class will also look for authentication data in environment variables if expose them in the config file is undesirable. See [Dig Dug](http://theintern.github.io/digdug) for a list of accepted environment variables.
 
 *Default:* none
+
+## Changes from Intern 1
+
+| Intern 1                 | Intern 2                    |
+|--------------------------|-----------------------------|
+| `useSauceConnect: true`  | `tunnel: 'SauceLabsTunnel'` |
+| `useSauceConnect: false` | `tunnel: 'NullTunnel'`      |
+| `webdriver.host`         | `webdriver.hostname`        |
+
+The `webdriver` option is required in Intern 1 when using `runner.js`; it is optional in Intern 2.
