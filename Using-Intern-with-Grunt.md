@@ -23,7 +23,7 @@ Options available when running Intern using Grunt are the same as the [[options 
 </tr>
 
 <tr>
-<th scope="row"><code>runType</code><br>client</th>
+<th scope="row"><code>runType</code><br>'client'</th>
 <td>The execution mode in which Intern should be run. This may be either <code>'runner'</code> for the automated test runner, or <code>'client'</code> for the Node.js client.</td>
 </tr>
 
