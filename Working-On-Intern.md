@@ -1,6 +1,6 @@
 These are some basic guidelines for contributing to Intern. Welcome!
 
-### Setting up development environment
+## Setting up development environment
 
 1. `git clone git@github.com:theintern/intern.git`
 1. `cd intern`
@@ -9,7 +9,7 @@ These are some basic guidelines for contributing to Intern. Welcome!
 1. `npm install dojo chai`
 1. `cd ../..`
 
-### Switching between master and geezer
+## Switching between master and geezer
 
 Because these two versions of Intern have slightly different dependencies, the easiest way to switch between the two is as follows:
 
@@ -38,7 +38,7 @@ etc.
 
 (Hey, maybe you can write a script to automate this!)
 
-### Run the self-test before you pull request
+## Run the self-test before you pull request
 
 You can run Intern’s self-test suite using the `tests/selftest.sh` script. This script uses the production version of Intern installed in `node_modules` to run the self-test suite using both the Node.js client and WebDriver runner. WebDriver tests are run on Sauce Labs, so you’ll need to provide your Sauce username and access key as environment variables:
 
@@ -48,11 +48,11 @@ SAUCE_USERNAME=… SAUCE_ACCESS_KEY=… ./tests/selftest.sh
 
 **Always run the self tests before issuing a pull request.** Travis-CI will warn you later if you’ve done something dumb, but do you really want to broadcast that to the world?!!
 
-### *Never* merge to master when landing a PR
+## *Never* merge to master when landing a PR
 
 Whenever landing a PR, always use `git pull https://github.com/cool-person/intern.git branch-name --squash --author="Original Author <foo@example.com>"` instead of allowing a merge or fast-forward. **NEVER** allow a merge commit to be introduced to the master branch. **ALWAYS** make sure discrete features are committed in a single commit. Or else.
 
-### *Always* merge to geezer when landing a PR
+## *Always* merge to geezer when landing a PR
 
 Whenever merging a PR against the master branch, make sure you *also* commit it to the geezer branch, for as long as that thing exists.
 
