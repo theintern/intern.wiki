@@ -53,15 +53,15 @@ In this example, an XHR call is performed. When the call is completed successful
 
 ## Functional testing
 
-In addition to regular unit tests, Intern supports a type of testing that can simulate user interaction with DOM elements, known as **functional testing**. Functional tests are slightly different from normal unit tests because they are executed remotely from the test runner,
-whereas unit tests are executed directly on the browser under test. In a functional test, a `remote` object is exposed that has methods for interacting with a remote browser environment. The general flow of a functional test should be as follows:
+In addition to regular unit tests, Intern supports a type of testing that can simulate user interaction with DOM elements, known as **functional testing**. Functional tests are slightly different from normal unit tests because they are executed remotely from the test runner, whereas unit tests are executed directly on the browser under test. In a functional test, a `remote` object is exposed that has methods for interacting with a remote browser environment. The general flow of a functional test should be as follows:
 
-### 1. Load an html page into the remote context.
-Because the actual test code isn't exposed to this remote client at all, this html page should <u>include script tags for all necessary JavaScript</u>. Note that if the functional test needs to explicitly wait for certain widgets or elements on this html page to be rendered (or some other condition) before proceeding, the <code>waitForCondition</code> method can be used. This method waits until a global variable becomes truthy before continuing with execution, and errors out if an optional timeout is exceeded.
+### 1. Load an HTML page into the remote environment
+
+Because the test code isn’t exposed to this remote environment at all, this HTML page should _include script tags for all necessary JavaScript_. Note that if a functional test needs to explicitly wait for certain widgets or elements on this HTML page to be rendered (or some other condition) before proceeding, the <code>pollUntil</code> promise helper can be used. This helper waits until a global variable is non-null before continuing with execution, and errors out if an optional timeout is exceeded.
 <pre>
 this.remote
 	.get(require.toUrl('./SomeTest.html'))
-	.waitForCondition('ready', 5000);
+	.then(pollUntil('return window.ready;', 5000));
 </pre>
 
 ### 2. Use the methods available on the <code>remote</code> object to interact with the remote context.
@@ -141,6 +141,7 @@ You can also try [use.js](https://github.com/tbranyen/use.js).
 ## Example Tests
 
 ### BDD
+
 ```js
 define([
 	'intern!bdd',
@@ -211,7 +212,8 @@ define([
 });
 ```
 
-###TDD
+### TDD
+
 ```js
 define([
 	'intern!tdd',
@@ -282,7 +284,8 @@ define([
 });
 ```
 
-###Object
+### Object
+
 ```js
 define([
 	'intern!object',
@@ -348,7 +351,8 @@ define([
 });
 ```
 
-###Functional
+### Functional
+
 ```js
 define([
 	'intern!object',
