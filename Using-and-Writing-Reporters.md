@@ -118,7 +118,7 @@ define([
 <th scope="row">/client/end</th>
 <td>client, runner</td>
 <td><code>sessionId</code> - a string representing the remote client’s session ID</td>
-<td>This method is called when a client has finished executing all of its unit tests. It is used primarily as an indicator to start running functional tests.</td>
+<td>This topic is published when a client has finished executing all of its unit tests. It is used primarily as an indicator to start running functional tests.</td>
 </tr>
 
 <tr>
@@ -126,7 +126,7 @@ define([
 <td>runner</td>
 <td><code>sessionId</code> - a string representing the remote environment’s session ID<br>
 <code>coverage</code> - an Object containing instrumentation coverage usable by Istanbul</td>
-<td>This method is called when code coverage data has been retrieved from an environment under test. This will occur once for each remote environment when all unit tests have completed, and again at the end of each functional suite.</td>
+<td>This topic is published when code coverage data has been retrieved from an environment under test. This will occur once for each remote environment when all unit tests have completed, and again at the end of each functional suite.</td>
 </tr>
 
 <tr>
@@ -135,7 +135,7 @@ define([
 <td><code>name</code> - a deprecated method name<br>
 <code>replacement</code> - the replacement method name<br>
 <code>extra</code> - any extra information</td>
-<td>This method is called once for each deprecated method that is called on the WebDriver client instance.</td>
+<td>This topic is published once for each deprecated method that is called on the WebDriver client instance.</td>
 </tr>
 
 <tr>
@@ -149,106 +149,106 @@ define([
 <th scope="row">/session/end</th>
 <td>runner</td>
 <td><code>remote</code> - A <a href="https://theintern.github.io/leadfoot/Command.html">Command</a> instance</td>
-<td>This method is called after a test environment has finished running all of its tests and has been cleaned up.</td>
+<td>This topic is published after a test environment has finished running all of its tests and has been cleaned up.</td>
 </tr>
 
 <tr>
 <th scope="row">/session/start</th>
 <td>runner</td>
 <td><code>remote</code> - A <a href="https://theintern.github.io/leadfoot/Command.html">Command</a> instance</td>
-<td>This method is called after a test environment has been successfully initialised but before it has been instructed to run any tests.</td>
+<td>This topic is published after a test environment has been successfully initialised but before it has been instructed to run any tests.</td>
 </tr>
 
 <tr>
 <th scope="row">/runner/end</th>
 <td>runner</td>
 <td>(none)</td>
-<td>This method is called after the runner has finished running all test suites and is ready to shut down.</td>
+<td>This topic is published after the runner has finished running all test suites and is ready to shut down.</td>
 </tr>
 
 <tr>
 <th scope="row">/runner/start</th>
 <td>runner</td>
 <td>(none)</td>
-<td>This method is called after the runner has finished its configuration process and has started the Sauce Connect server, if one is being used. It is called immediately before the test suite starts running.</td>
+<td>This topic is published after the runner has finished its configuration process and has started the Sauce Connect server, if one is being used. It is called immediately before the test suite starts running.</td>
 </tr>
 
 <tr>
 <th scope="row">/suite/end</th>
 <td>client, runner</td>
 <td><code>suite</code> - A Suite instance</td>
-<td>This method is called when a suite has finished running. It is called regardless of whether or not an error has occurred. If an error occurred, it will exist at <code>suite.error</code>. If <code>suite.publishAfterSetup</code> is true, this method will be called <em>before</em> suite teardown occurs; otherwise, it will be called after teardown has completed.</td>
+<td>This topic is published when a suite has finished running. It is called regardless of whether or not an error has occurred. If an error occurred, it will exist at <code>suite.error</code>. If <code>suite.publishAfterSetup</code> is true, this method will be called <em>before</em> suite teardown occurs; otherwise, it will be called after teardown has completed.</td>
 </tr>
 
 <tr>
 <th scope="row">/suite/error</th>
 <td>client, runner</td>
 <td><code>suite</code> - A Suite instance</td>
-<td>This method is called when an error occurs within a test suite. The error that was thrown can be found at <code>suite.error</code>.</td>
+<td>This topic is published when an error occurs within a test suite. The error that was thrown can be found at <code>suite.error</code>.</td>
 </tr>
 
 <tr>
 <th scope="row">/suite/start</th>
 <td>client, runner</td>
 <td><code>suite</code> - A Suite instance</td>
-<td>This method is called when a suite is about to start executing. If <code>suite.publishAfterSetup</code> is true, this method will be called <em>after</em> suite setup has completed; otherwise, it will be called before setup has started.</td>
+<td>This topic is published when a suite is about to start executing. If <code>suite.publishAfterSetup</code> is true, this method will be called <em>after</em> suite setup has completed; otherwise, it will be called before setup has started.</td>
 </tr>
 
 <tr>
 <th scope="row">/suite/new</th>
 <td>client, runner</td>
 <td><code>suite</code> - A Suite instance</td>
-<td>This method is called when new suite is created.</td>
+<td>This topic is published when new suite is created.</td>
 </tr>
 
 <tr>
 <th scope="row">/test/end</th>
 <td>client, runner</td>
 <td><code>test</code> - A Test instance</td>
-<td>This method is called after a test has finished executing. The error that caused the failure can be found at <code>test.error</code>.</td>
+<td>This topic is published after a test has finished executing. The error that caused the failure can be found at <code>test.error</code>.</td>
 </tr>
 
 <tr>
 <th scope="row">/test/fail</th>
 <td>client, runner</td>
 <td><code>test</code> - A Test instance</td>
-<td>This method is called when a test fails. The error that caused the failure can be found at <code>test.error</code>.</td>
+<td>This topic is published when a test fails. The error that caused the failure can be found at <code>test.error</code>.</td>
 </tr>
 
 <tr>
 <th scope="row">/test/new</th>
 <td>client, runner</td>
 <td><code>test</code> - A Test instance</td>
-<td>This method is called when a new test is created.</td>
+<td>This topic is published when a new test is created.</td>
 </tr>
 
 <tr>
 <th scope="row">/test/pass</th>
 <td>client, runner</td>
 <td><code>test</code> - A Test instance</td>
-<td>This method is called when a test passes.</td>
+<td>This topic is published when a test passes.</td>
 </tr>
 
 <tr>
 <th scope="row">/test/start</th>
 <td>client, runner</td>
 <td><code>test</code> - A Test instance</td>
-<td>This method is called immediately before a test starts.</td>
+<td>This topic is published immediately before a test starts.</td>
 </tr>
 
 <tr>
 <th scope="row">/tunnel/download/progress</th>
 <td>runner</td>
 <td><code>tunnel</code> - A Tunnel instance<br>
-<code>progress</code> - An object with progress data</td>
-<td>This method may be called repeatedly while the WebDriver tunnel application is being downloaded.</td>
+<code>progress</code> - An object with progress information</td>
+<td>This topic is published repeatedly while the WebDriver tunnel application is being downloaded. The <code>progress</code> object contains <code>received</code> (bytes received) and <code>total</code> (bytes to download) properties.</td>
 </tr>
 
 <tr>
 <th scope="row">/tunnel/start</th>
 <td>runner</td>
 <td><code>tunnel</code> - A Tunnel instance</td>
-<td>This method is called immediately before the WebDriver tunnel is started.</td>
+<td>This topic is published immediately before the WebDriver tunnel is started.</td>
 </tr>
 
 <tr>
