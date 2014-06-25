@@ -177,7 +177,7 @@ define([
 <th scope="row">/suite/end</th>
 <td>client, runner</td>
 <td><code>suite</code> - A Suite instance</td>
-<td>This topic is published when a suite has finished running. It is called regardless of whether or not an error has occurred. If an error occurred, it will exist at <code>suite.error</code>. If <code>suite.publishAfterSetup</code> is true, this method will be called <em>before</em> suite teardown occurs; otherwise, it will be called after teardown has completed.</td>
+<td>This topic is published when a suite has finished running. It is called regardless of whether or not an error has occurred. If an error occurred, it will exist at <code>suite.error</code>. If the suite’s <code>publishAfterSetup</code> property is true, this method will be called <em>before</em> suite teardown occurs; otherwise, it will be called after teardown has completed.</td>
 </tr>
 
 <tr>
