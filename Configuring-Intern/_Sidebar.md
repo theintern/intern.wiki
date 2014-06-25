@@ -9,5 +9,5 @@
 * [reporters](#user-content-reporters)
 * [suites](#user-content-suites)
 * [tunnel](#user-content-tunnel) *(2.0)*
-* [tunnelOptions](#user-content-tunnelOptions) *(2.0)*
+* [tunnelOptions](#user-content-tunneloptions) *(2.0)*
 * [useLoader](#user-content-useloader)
