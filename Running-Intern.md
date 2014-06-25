@@ -97,13 +97,13 @@ This execution method is useful when you want to run tests across all supported 
 
 In order to use this method, you will need one of the following:
 
-* A [Sauce Labs](https://saucelabs.com/) account, if you do not want to self-manage your testing infrastructure
+* A [BrowserStack](https://browserstack.com/), [Sauce Labs](https://saucelabs.com/), or [TestingBot](https://testingbot.com/) account, if you do not want to self-manage your testing infrastructure
 * A [Selenium 2 Server](http://docs.seleniumhq.org/), if you only need to run tests on one platform
 * A [Selenium 2 Grid](http://code.google.com/p/selenium/wiki/Grid2), if you need to run tests across multiple platforms
 
 This execution method is required for functional testing, as a server is required in order to drive the client browser.
 
-More information on how to configure Intern to work with your testing infrastructure can be found on the [Configuring Intern](Configuring-Intern) page.
+More information on how to configure Intern to work with your testing infrastructure can be found on the [[Configuring Intern]] page.
 
 A typical execution of this method would look like this:
 
@@ -124,10 +124,10 @@ This execution method useful when you want to enforce code quality standards acr
 In order to use this method, in addition to the above, you will need one of the following:
 
 * A [Travis CI](http://travis-ci.org/) account and a GitHub repository
-* A custom post-receive (Git) or post-commit (Subversion) hook that executes `intern-runner` as described above and notifies you if it returns a non-zero exit code.
-
-You may also use other third party continuous integration solutions like [Jenkins CI](http://jenkins-ci.org/) or [TeamCity](https://www.jetbrains.com/teamcity/). We are very interested in providing wider support for these solutions, so please submit a pull request if you have created any plugins that enable easy interoperability.
+* A [Jenkins](http://jenkins-ci.org/) server
+* A [TeamCity](https://www.jetbrains.com/teamcity/) server
+* A custom post-receive (Git) or post-commit (Subversion) hook that executes `intern-runner` as described above and notifies you if it returns a non-zero exit code
 
 An execution of this method would use the same command-line arguments from the previous section, except the command is executed by your post-commit script or CI software instead.
 
-More information on integration with Travis CI can be found on the [Travis CI Integration](Travis-CI-Integration) page.
+More information on integration with various continuous integration services can be found in the [Advanced Topics section of the wiki](https://github.com/theintern/intern/wiki#advanced-topics).
