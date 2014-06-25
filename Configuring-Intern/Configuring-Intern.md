@@ -111,7 +111,11 @@ An array of module IDs corresponding to individual unit test suites that you wan
 
 #### tunnel
 
-An Dig Dug tunnel name (for tunnels in [Dig Dug](https://theintern.github.io/digdug/)) or complete module ID (for a custom tunnel) that should be used to tunnel WebDriver traffic to a remote WebDriver service (like BrowserStack or Sauce Labs). The special "NullTunnel" tunnel will create no tunnel, and is suitable for use with an existing Selenium server that does not need to be tunnelled (like a local Selenium installation). Currently valid options are 'NullTunnel', 'BrowserStackTunnel', 'SauceLabsTunnel', and 'TestingBotTunnel'.
+An Dig Dug tunnel name (for tunnels in [Dig Dug](https://theintern.github.io/digdug/)) or complete module ID (for a custom tunnel) that should be used to tunnel WebDriver traffic to a remote WebDriver service (like BrowserStack or Sauce Labs).
+
+Currently valid options are 'NullTunnel', 'BrowserStackTunnel', 'SauceLabsTunnel', and 'TestingBotTunnel'.
+
+The 'NullTunnel' tunnel will create no tunnel, and is suitable for use with an existing Selenium server that does not need to be tunnelled (like a local Selenium installation).
 
 *Default:* `'NullTunnel'`
 
