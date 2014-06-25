@@ -27,7 +27,11 @@ If arrays are provided for `browserName`, `version`, `platform`, or `platformVer
 
 ```js
 environments: [
-	{ browserName: 'chrome', version: [ '23', '24' ], platform: [ 'Linux', 'Mac OS 10.8' ] }
+	{
+		browserName: 'chrome',
+		version: [ '23', '24' ],
+		platform: [ 'Linux', 'Mac OS 10.8' ]
+	}
 ]
 ```
 
