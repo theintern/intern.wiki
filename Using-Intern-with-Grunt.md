@@ -13,8 +13,23 @@ Options available when running Intern using Grunt are the same as the [[options 
 </tr>
 
 <tr>
+<th scope="row"><code>browserstackUsername</code><br>(none)</th>
+<td>The username for authentication with BrowserStack.</td>
+</tr>
+
+<tr>
+<th scope="row"><code>browserstackAccessKey</code><br>(none)</th>
+<td>The access key for authentication with BrowserStack.</td>
+</tr>
+
+<tr>
 <th scope="row"><code>runType</code><br>client</th>
-<td>The execution mode in which Intern should be run. This may be either <code>"runner"</code> for the automated test runner, or <code>"client"</code> for the Node.js client.</td>
+<td>The execution mode in which Intern should be run. This may be either <code>'runner'</code> for the automated test runner, or <code>'client'</code> for the Node.js client.</td>
+</tr>
+
+<tr>
+<th scope="row"><code>sauceAccessKey</code><br>(none)</th>
+<td>The access key for authentication with Sauce Labs.</td>
 </tr>
 
 <tr>
@@ -23,14 +38,17 @@ Options available when running Intern using Grunt are the same as the [[options 
 </tr>
 
 <tr>
-<th scope="row"><code>sauceAccessKey</code><br>(none)</th>
-<td>The access key for authentication with Sauce Labs.</td>
+<th scope="row"><code>testingbotKey</code><br>(none)</th>
+<td>The user key for authentication with TestingBot.</td>
+</tr>
+
+<tr>
+<th scope="row"><code>testingbotSecret</code><br>(none)</th>
+<td>The secret key for authentication with TestingBot.</td>
 </tr>
 </table>
 
 ## Events
-
-*Added in Intern 1.3*
 
 The current Grunt events are rudimentary, based on the output of the default `console` reporter, and do not provide much detail into the actual state of the test runner to Grunt tasks. Future versions of Intern are likely to improve to provide first-class event support, if sufficient demand exists for this feature.
 

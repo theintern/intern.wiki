@@ -13,7 +13,7 @@ The tests directory should ideally be subdivided into three to four subdirectori
 The directory structure within the `functional` and `unit` tests directories should match the directory structure of the main application package so that it is easy to associate tests with their corresponding source code. Following these rules, a recommended directory structure might look like this:
 
 ```text
-/
+/yourProject
 	src/
 		app/
 			widgets/

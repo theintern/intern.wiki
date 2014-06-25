@@ -3,7 +3,7 @@ Intern is designed to easily integrate with the [Travis CI](http://travis-ci.org
 ```yaml
 language: node_js
 node_js:
-  - 0.10
+  - '0.10'
 env:
   global:
     - BROWSERSTACK_USERNAME: username

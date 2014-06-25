@@ -7,6 +7,9 @@ require([ 'intern' ], function (intern) {
 
   // config object
   intern.config;
+
+  // Intern's current mode, either 'client' or 'runner'
+  intern.mode;
 });
 ```
 

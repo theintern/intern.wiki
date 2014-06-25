@@ -23,7 +23,7 @@ The `name` capability will be filled in with the module ID of the configuration 
 
 An array of environments (browsers) to test against. The same options used in `capabilities` can be provided for each environment specified in the array. To delete an option from the default capabilities, set its value to `undefined`.
 
-If arrays are provided for `browserName`, `version`, `platform`, or `platformVersion`, all possible options will be permuted. For example:
+If arrays are provided for `browserName`, `version`, `platform`, or `platformVersion`, all possible option permutations will be generated. For example:
 
 ```js
 environments: [
@@ -37,7 +37,7 @@ environments: [
 
 This will generate 4 environments: Chrome 23 on Linux, Chrome 23 on Mac OS 10.8, Chrome 24 on Linux, and Chrome 24 on Mac OS 10.8. The other capabilities options specified for an environment are not permuted, but are simply used as-is.
 
-Different cloud testing services use different capability values when specifying environment capabilities. For example, Sauce Labs uses 'Windows XP' to specify the Windows XP platform while BrowserStack uses 'XP'. Check the list above to find the right capabilities for your chosen platform.
+Different cloud testing services use different capability values when specifying environment capabilities. For example, Sauce Labs uses 'Windows XP' to specify the Windows XP platform while BrowserStack uses 'XP'. Check [the list above](#user-content-capabilities) to find the right capabilities for your chosen platform.
 
 *Default:* `[]`
 
@@ -97,7 +97,7 @@ The port on which the code coverage instrumentation proxy will listen for reques
 
 #### proxyUrl
 
-The URL to the proxy. You may decide to change this if you need to run the instrumentation proxy through another reverse proxy, or if your instrumentation proxy needs to be exposed on a public interface that your Selenium servers can access directly.
+The URL to the instrumentation proxy. You may decide to change this if you need to run the instrumentation proxy through another reverse proxy, or if your instrumentation proxy needs to be exposed on a public interface that your Selenium servers can access directly.
 
 *Default:* `http://localhost:9000/`
 
@@ -115,7 +115,7 @@ An array of module IDs corresponding to individual unit test suites that you wan
 
 #### tunnel
 
-An Dig Dug tunnel name (for tunnels in [Dig Dug](https://theintern.github.io/digdug/)) or complete module ID (for a custom tunnel) that should be used to tunnel WebDriver traffic to a remote WebDriver service (like BrowserStack or Sauce Labs).
+A Dig Dug tunnel name (for tunnels in [Dig Dug](https://theintern.github.io/digdug/)) or complete module ID (for a custom tunnel) that should be used to tunnel WebDriver traffic to a remote WebDriver service (like BrowserStack or Sauce Labs).
 
 Currently valid options are 'NullTunnel', 'BrowserStackTunnel', 'SauceLabsTunnel', and 'TestingBotTunnel'.
 

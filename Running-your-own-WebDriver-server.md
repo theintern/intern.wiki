@@ -7,6 +7,8 @@ Intern uses the [Selenium WebDriver protocol](https://code.google.com/p/selenium
 * Android Browser: [Selendroid server with dependencies](https://github.com/selendroid/selendroid/releases/)
 * Mobile Safari: [ios-driver server standalone](http://ios-driver-ci.ebaystratus.com/userContent/)
 
+## Selenium Standalone
+
 To run a standalone Selenium server that will allow you to access all of the browsers installed on the local machine, simply run:
 
 ```bash
@@ -16,6 +18,8 @@ java -jar selenium-server-standalone-2.xx.x.jar
 The server will then be accessible from `http://localhost:4444/wd/hub`. Intern is preconfigured to use this location by default.
 
 To use ChromeDriver and IEDriver with a Selenium server, the driver executables must either be placed somewhere in the environment PATH or their locations must be specified explicitly to the Selenium server using the `-Dwebdriver.chrome.driver` (ChromeDriver) and `-Dwebdriver.ie.driver` (IEDriver) flags upon starting the Selenium server.
+
+## Selenium Grid
 
 The Selenium server can also act as a Selenium Grid hub by running:
 
@@ -41,7 +45,9 @@ java -Dfile.encoding=UTF-8 -cp "selendroid-grid-plugin-0.x.x.jar:ios-grid-plugin
 
 Firefox, Safari, Chrome, Chrome for Android, and Internet Explorer will all be available using a standard Selenium server node. Selendroid and ios-driver, in contrast, use their own custom Selenium servers (`selendroid-standalone-0.x.x-with-dependencies.jar` and `ios-server-standalone-0.x.x.jar`), which must be run and registered separately with the hub. ios-driver uses the same hub registration method as the standard Selenium server (`-hub http://hub-server…`); Selendroid requires [manual registration](http://selendroid.io/scale.html#start) to the hub.
 
-More information on installation and configuration of each driver can be found on the following sites:
+## Drivers
+
+More information on installation and configuration of browser drivers can be found on the following sites:
 
 * [FirefoxDriver](https://code.google.com/p/selenium/wiki/FirefoxDriver)
 * [SafariDriver](https://code.google.com/p/selenium/wiki/SafariDriver)
