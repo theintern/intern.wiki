@@ -79,7 +79,8 @@ this.remote
 Just like unit tests, functional tests support extensible assertions via the Chai Assertion Library. The various Chai interfaces are exposed via the <code>intern/chai!assert</code>, <code>intern/chai!expect</code>, and <code>intern/chai!should</code> modules. See the <a href="http://chaijs.com/api/">full Chai API documentation</a> for more information.
 <pre>
 this.remote
-	.waitForElementById('result')
+        .setFindTimeout(10000)
+	.findById('result')
 	.text()
 	.then(function (resultText) {
 		assert.equal(resultText, 'hello world', 'When form is submitted, operation should complete successfully');
@@ -112,8 +113,6 @@ define([
 ```
 
 ### Browser code
-
-*New in Version 1.1*
 
 If you are attempting to test non-AMD code that is split across multiple JavaScript files which must be loaded in a specific order, use the `intern/order` plugin instead of specifying those files as direct dependencies in order to ensure they load correctly:
 
@@ -366,14 +365,16 @@ define([
 		'submit form': function () {
 			return this.remote
 				.get(require.toUrl('./fixture.html'))
-				.elementById('operation')
+				.findById('operation')
 					.click()
 					.type('hello, world')
 				.end()
-				.elementById('submit')
+				.findById('submit')
 					.click()
 				.end()
-				.waitForElementById('result')
+				.setFindTimeout(Infinity)
+				.findById('result')
+				.setFindTimeout(0)
 				.text()
 				.then(function (resultText) {
 					assert.ok(resultText.indexOf('"hello, world" completed successfully') > -1, 'When form is submitted, operation should complete successfully');
