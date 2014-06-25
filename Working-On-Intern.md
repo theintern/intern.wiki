@@ -46,7 +46,7 @@ You can run Intern’s self-test suite using the `tests/selftest.sh` script. Thi
 SAUCE_USERNAME=… SAUCE_ACCESS_KEY=… ./tests/selftest.sh
 ```
 
-**Always run the self tests before issuing a pull requests.** Travis-CI will warn you later if you’ve done something dumb, but do you really want to broadcast that to the world?!!
+**Always run the self tests before issuing a pull request.** Travis-CI will warn you later if you’ve done something dumb, but do you really want to broadcast that to the world?!!
 
 ### *Never* merge to master when landing a PR
 
