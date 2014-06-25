@@ -17,7 +17,7 @@ A set of default capabilities that will be applied to all environments being tes
 
 The `name` capability will be filled in with the module ID of the configuration file being used. The `build` capability will be filled in with the current commit ID from the `TRAVIS_COMMIT` environment variable automatically, if it exists.
 
-*Default:* `{ name: \<config module ID>, 'idle-timeout': 60 }`
+*Default:* `{ name: <config module ID>, 'idle-timeout': 60 }`
 
 #### environments
 
