@@ -256,7 +256,8 @@ define([
 						'Request should have been cleaned up after suite execution.');
 				}
 
-				// these methods can be made asynchronous as well by returning a promise
+				// these methods can be made asynchronous as well by returning
+				// a promise
 			});
 
 			// asynchronous test for Promises/A-based interfaces
