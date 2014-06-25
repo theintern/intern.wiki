@@ -1,6 +1,6 @@
 Information about the state of a test run needs to be produced in many different formats depending upon how the user wishes to consume the information. In order to faciliate this, Intern publishes specific information about each stage of a test run using a pub/sub mechanism, and registers reporters that listen for these topics and output information in the correct format.
 
-# Included Reporters
+## Included Reporters
 
 The following reporters are included in a standard Intern installation and can be used by passing the name of the reporter to the `reporters` array:
 
@@ -60,7 +60,7 @@ The following reporters are included in a standard Intern installation and can b
 </tr>
 </table>
 
-# Custom reporters
+## Custom reporters
 
 If none of the built-in reporters provide the information you need, you can write a custom reporter and reference it using an absolute module ID (i.e. `myProject/tests/customReporter`). The reporter itself is a single JavaScript object that uses topic names as keys and functions as values:
 
@@ -104,7 +104,7 @@ define([
 });
 ```
 
-## Available reporter topics
+### Available reporter topics
 
 <table>
 <tr>
