@@ -65,11 +65,11 @@ this.remote
 </pre>
 
 ### 2. Use the methods available on the <code>remote</code> object to interact with the remote context.
-The <code>remote</code> object corresponds to the standard [WebDriver API](http://www.w3.org/TR/webdriver/) with a fluid, promises-wrapped [WD.js](https://github.com/admc/wd). See [methods available for functional testing](https://github.com/admc/wd/blob/master/doc/api.md).
+The <code>remote</code> object is a [Leadfoot Command object](https://theintern.github.io/leadfoot/Command.html).
 <pre>
 this.remote
 	.get(require.toUrl('./fixture.html'))
-	.elementById('operation')
+	.findById('operation')
 		.click()
 		.type('hello, world')
 	.end()
