@@ -8,6 +8,6 @@
 * [proxyUrl](#user-content-proxyurl)
 * [reporters](#user-content-reporters)
 * [suites](#user-content-suites)
-* [tunnel](#user-content-tunnel) *(New in Intern 2.0)*
+* [tunnel](#user-content-tunnel) *(2.0)*
+* [tunnelOptions](#user-content-tunnelOptions) *(2.0)*
 * [useLoader](#user-content-useloader)
-* [webdriver](#user-content-webdriver)

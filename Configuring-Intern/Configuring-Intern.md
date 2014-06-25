@@ -1,18 +1,29 @@
-Intern configuration occurs through a single AMD module. If in a node.js environment, the *module identifier* of this file is specified using the `config` command-line argument; if in a browser environment, this is specified using the `config` URL parameter. For an example of a working Intern configuration, you may look at the included [example configuration file](https://github.com/theintern/intern/blob/master/tests/example.intern.js).
+An Intern configuration file is a standard AMD module. The configuration module to load is specified using the `config` argument on the command-line (for Node.js) or the `config` argument in the URL query string (for browsers).
 
-**Note that option names have been renamed or removed in Intern 2.** See [Changes from Intern 1](#user-content-changes-from-intern-1) for more information.
+For an example of a default Intern configuration, you may look at the included [example configuration file](https://github.com/theintern/intern/blob/master/tests/example.intern.js).
+
+**Note that some options have been changed or removed in Intern 2.** See the [Intern 2 release notes](https://github.com/theintern/intern/releases/2.0.0) for more information.
 
 ## Configuration Options
 
 #### capabilities
 
-The default desired capabilities for all environments being tested. These capabilities can be overridden per-environment in the `environments` array. See [Selenium DesiredCapabilities](https://code.google.com/p/selenium/wiki/DesiredCapabilities) for standard Selenium capabilities; specific services such as Sauce Labs may allow additional optional capabilities to be specified. The `name` capability will be filled in with the module ID of the configuration file being used. The `build` capability will be filled in with the current commit ID from the `TRAVIS_COMMIT` environment variable automatically, if it exists.
+A set of default capabilities that will be applied to all environments being tested. These capabilities can be overridden per-environment in the `environments` array. Different services like BrowserStack and Sauce Labs may have different sets of capabilities:
 
-*Default:* `{ 'idle-timeout': 60 }`
+* [Selenium capabilities](https://code.google.com/p/selenium/wiki/DesiredCapabilities)
+* [BrowserStack capabilities](https://www.browserstack.com/automate/capabilities)
+* [Sauce Labs capabilities](https://docs.saucelabs.com/reference/test-configuration/#webdriver-api) and [platforms](https://saucelabs.com/platforms)
+* [TestingBot capabilities](https://testingbot.com/support/other/test-options) and [platforms](https://testingbot.com/support/getting-started/browsers.html)
+
+The `name` capability will be filled in with the module ID of the configuration file being used. The `build` capability will be filled in with the current commit ID from the `TRAVIS_COMMIT` environment variable automatically, if it exists.
+
+*Default:* `{ name: \<config module ID>, 'idle-timeout': 60 }`
 
 #### environments
 
-Environments (browsers) to run integration testing against. The same options used in `capabilities` are used for each environment specified in the array. If arrays are provided for `browserName`, `version`, `platform`, or `platformVersion`, all possible options will be permuted. For example:
+An array of environments (browsers) to test against. The same options used in `capabilities` can be provided for each environment specified in the array. To delete an option from the default capabilities, set its value to `undefined`.
+
+If arrays are provided for `browserName`, `version`, `platform`, or `platformVersion`, all possible options will be permuted. For example:
 
 ```js
 environments: [
@@ -20,15 +31,9 @@ environments: [
 ]
 ```
 
-This will generate 4 environments: Chrome 23 on Linux, Chrome 23 on Mac OS 10.8, Chrome 24 on Linux, and Chrome 24 on Mac OS 10.8. Other capabilities options specified for an environment are not permuted, but are simply used as-is.
+This will generate 4 environments: Chrome 23 on Linux, Chrome 23 on Mac OS 10.8, Chrome 24 on Linux, and Chrome 24 on Mac OS 10.8. The other capabilities options specified for an environment are not permuted, but are simply used as-is.
 
-Each of the supported cloud testing services (see [Dig Dug](http://github.com/theintern/digdug) for a current list) uses a different set of option values when specifying capabilities. For example, Sauce Labs uses 'Windows XP' to specify the Windows XP platform while BrowserStack uses 'XP'.
-
-| Service      | Capabilities |
-|--------------|--------------|
-| Sauce Labs   | http://saucelabs.com/platforms |
-| BrowserStack | http://www.browserstack.com/automate/capabilities |
-| TestingBot   | https://testingbot.com/support/getting-started/browsers.html |
+Different cloud testing services use different capability values when specifying environment capabilities. For example, Sauce Labs uses 'Windows XP' to specify the Windows XP platform while BrowserStack uses 'XP'. Check the list above to find the right capabilities for your chosen platform.
 
 *Default:* `[]`
 
@@ -36,19 +41,21 @@ Each of the supported cloud testing services (see [Dig Dug](http://github.com/th
 
 A regular expression that matches the path-part of URLs (starting from the end of `proxyUrl`, excluding any trailing slash) that should not be instrumented during testing. Use this to exclude dependencies from being reported in your code coverage results. (Intern code—that is, anything that loads from `{{proxyUrl}}/__intern/`—is always excluded from code coverage results.)
 
-As an example, `excludeInstrumentation: /^(?:dojo|jquery|sencha)\//` would prevent any code in the `dojo`, `jquery`, and `sencha` packages from being included in code coverage analysis.
+As an example, `excludeInstrumentation: /^(?:tests|node_modules)\//` would prevent any code in the `tests` and `node_modules` directories from being included in code coverage results.
 
 *Default:* none
 
 #### functionalSuites
 
-An array of module IDs corresponding to individual functional test suites that you want to execute when running Intern. Functional tests are different from unit tests because they are executed on the server, not the client, so are only available when using `runner.js`.
+An array of module IDs corresponding to individual functional test suites that you want to execute when running Intern. Functional tests are different from unit tests because they are executed on the local (Node.js) side, not the remote (browser) side, so are only available when using `intern-runner`.
 
 *Default:* `[]`
 
 #### loader
 
-Configuration options for the AMD module loader. Any [AMD configuration options](https://github.com/amdjs/amdjs-api/wiki/Common-Config) supported by the Dojo loader can be used here. If you are testing an AMD application and need to use stub modules for testing, the `map` configuration option is the correct way to do this.
+Configuration options for the AMD module loader. Any [AMD configuration options](https://github.com/amdjs/amdjs-api/wiki/Common-Config) supported by the loader specified by `useLoader` can be used here. By default, the Dojo 2 loader is the AMD loader in use.
+
+If you are testing an AMD application and need to use stub modules for testing, the `map` configuration option is the correct way to do this.
 
 *Default:*
 
@@ -74,19 +81,19 @@ The default `baseUrl` on Node.js is `process.cwd()`, and in the browser is `inte
 
 #### maxConcurrency
 
-The maximum number of environments that should be tested simultaneously. Set this to `Infinity` to test in all environments at once. You may want to reduce this if you have a limited number of test machines available, or are using a shared Sauce Labs account.
+The maximum number of environments that should be tested simultaneously. Set this to `Infinity` to test in all environments at once. You may want to reduce this if you have a limited number of test machines available, or are using a shared hosted account.
 
 *Default:* `3`
 
 #### proxyPort
 
-The port on which the instrumenting proxy will listen for requests.
+The port on which the code coverage instrumentation proxy will listen for requests.
 
 *Default:* `9000`
 
 #### proxyUrl
 
-The URL to the proxy. You may decide to change this if you need to run the instrumenting proxy through another reverse proxy, or if your instrumenting proxy needs to be exposed on a public interface that your Selenium servers can access directly.
+The URL to the proxy. You may decide to change this if you need to run the instrumentation proxy through another reverse proxy, or if your instrumentation proxy needs to be exposed on a public interface that your Selenium servers can access directly.
 
 *Default:* `http://localhost:9000/`
 
@@ -94,7 +101,7 @@ The URL to the proxy. You may decide to change this if you need to run the instr
 
 An array of reporter names (for reporters in `intern/lib/reporters`) or complete module IDs (for custom reporters) corresponding to reporters that should be used to report test results.
 
-*Default:* `[ 'runner' ]` or `[ 'console' ]`
+*Default:* `[ 'runner' ]` (intern-runner) or `[ 'console' ]` (intern-client)
 
 #### suites
 
@@ -104,9 +111,15 @@ An array of module IDs corresponding to individual unit test suites that you wan
 
 #### tunnel
 
-The string name of the [Dig Dug](https://theintern.github.io/digdug/) WebDriver tunnel class to use when using `runner.js`. Use 'NullTunnel' to connect to a WebDriver server (e.g., Selenium standalone, ChromeDriver) running on localhost.
+An Dig Dug tunnel name (for tunnels in [Dig Dug](https://theintern.github.io/digdug/)) or complete module ID (for a custom tunnel) that should be used to tunnel WebDriver traffic to a remote WebDriver service (like BrowserStack or Sauce Labs). The special "NullTunnel" tunnel will create no tunnel, and is suitable for use with an existing Selenium server that does not need to be tunnelled (like a local Selenium installation). Currently valid options are 'NullTunnel', 'BrowserStackTunnel', 'SauceLabsTunnel', and 'TestingBotTunnel'.
 
-*Default:* `'SauceLabsTunnel'`
+*Default:* `'NullTunnel'`
+
+#### tunnelOptions
+
+Additional options to pass to the WebDriver tunnel. Valid tunnel options for each type of tunnel can be found in the [Dig Dug documentation](https://theintern.github.io/digdug/).
+
+*Default:* `{}`
 
 #### useLoader
 
@@ -128,23 +141,3 @@ useLoader: {
   'host-browser': 'node_modules/dojo/dojo.js'
 }
 ```
-
-#### webdriver
-
-The WebDriver tunnel classes (given in [tunnel](#user-content-tunnel)) provide default connection parameters. The `webdriver` property can be used to override these. Available options are `hostname`, `port`, `username`, and `accessKey`.
-
-`hostname` is the name of the WebDriver or Selenium server. To use Sauce Labs without Sauce Connect, the host should be `ondemand.saucelabs.com`. For custom Selenium 2 or Selenium 2 Grid servers, `hostname` should be the address of your server.
-
-`username` and `accessKey` are used by the service tunnel class. Each tunnel class will also look for authentication data in environment variables if expose them in the config file is undesirable. See [Dig Dug](http://theintern.github.io/digdug) for a list of accepted environment variables.
-
-*Default:* none
-
-## Changes from Intern 1
-
-| Intern 1                 | Intern 2                    |
-|--------------------------|-----------------------------|
-| `useSauceConnect: true`  | `tunnel: 'SauceLabsTunnel'` |
-| `useSauceConnect: false` | `tunnel: 'NullTunnel'`      |
-| `webdriver.host`         | `webdriver.hostname`        |
-
-The `webdriver` option is required in Intern 1 when using `runner.js`; it is optional in Intern 2.
