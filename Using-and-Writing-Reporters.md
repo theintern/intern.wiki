@@ -191,7 +191,7 @@ define([
 <th scope="row">/suite/start</th>
 <td>client, runner</td>
 <td><code>suite</code> - A Suite instance</td>
-<td>This topic is published when a suite is about to start executing. If <code>suite.publishAfterSetup</code> is true, this method will be called <em>after</em> suite setup has completed; otherwise, it will be called before setup has started.</td>
+<td>This topic is published when a suite is about to start executing. If the suite’s <code>publishAfterSetup</code> property is true, this method will be called <em>after</em> suite setup has completed; otherwise, it will be called before setup has started.</td>
 </tr>
 
 <tr>
