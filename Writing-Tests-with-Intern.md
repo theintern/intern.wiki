@@ -88,7 +88,8 @@ this.remote
 	.findById('result')
 	.text()
 	.then(function (resultText) {
-		assert.equal(resultText, 'hello world', 'When form is submitted, operation should complete successfully');
+		assert.equal(resultText, 'hello world',
+			'When form is submitted, operation should complete successfully');
 	});
 ```
 
@@ -171,13 +172,16 @@ define([
 				request.cleanup();
 			});
 
-			// multiple methods can be registered and will be executed in order of registration
+			// multiple methods can be registered and will be executed in order
+			// of registration
 			after(function () {
 				if (!request.cleaned) {
-					throw new Error('Request should have been cleaned up after suite execution.');
+					throw new Error(
+						'Request should have been cleaned up after suite execution.');
 				}
 
-				// these methods can be made asynchronous as well by returning a promise
+				// these methods can be made asynchronous as well by returning
+				// a promise
 			});
 
 			// asynchronous test for Promises/A-based interfaces
@@ -194,8 +198,8 @@ define([
 				// test will time out after 1 second
 				var dfd = this.async(1000);
 
-				// dfd.callback resolves the promise as long as no errors are thrown from
-				// within the callback function
+				// dfd.callback resolves the promise as long as no errors are
+				// thrown from within the callback function
 				request.getUrlCallback(url, dfd.callback(function () {
 					expect(result.url).to.equal(url);
 					expect(result.data.indexOf('next-generation') > -1).to.be.true;
@@ -244,10 +248,12 @@ define([
 				request.cleanup();
 			});
 
-			// multiple methods can be registered and will be executed in order of registration
+			// multiple methods can be registered and will be executed in order
+			// of registration
 			after(function () {
 				if (!request.cleaned) {
-					throw new Error('Request should have been cleaned up after suite execution.');
+					throw new Error(
+						'Request should have been cleaned up after suite execution.');
 				}
 
 				// these methods can be made asynchronous as well by returning a promise
@@ -257,7 +263,8 @@ define([
 			test('#getUrl (async)', function () {
 				// `getUrl` returns a promise
 				return request.getUrl(url).then(function (result) {
-					assert.equal(result.url, url, 'Result URL should be requested URL');
+					assert.equal(result.url, url,
+						'Result URL should be requested URL');
 					assert.isTrue(result.data.indexOf('next-generation') > -1,
 						'Result data should contain term "next-generation"');
 				});
@@ -268,22 +275,25 @@ define([
 				// test will time out after 1 second
 				var dfd = this.async(1000);
 
-				// dfd.callback resolves the promise as long as no errors are thrown from
-				// within the callback function
+				// dfd.callback resolves the promise as long as no errors are
+				// thrown from within the callback function
 				request.getUrlCallback(url, dfd.callback(function () {
-					assert.equal(result.url, url, 'Result URL should be requested URL');
+					assert.equal(result.url, url,
+						'Result URL should be requested URL');
 					assert.isTrue(result.data.indexOf('next-generation') > -1,
 						'Result data should contain term "next-generation"');
 				});
 
-				// no need to return the promise; calling `async` makes the test async
+				// no need to return the promise; calling `async` makes the
+				// test async
 			});
 
 			// nested suites work too
 			suite('xhr', function () {
 				// synchronous test
 				test('sanity check', function () {
-					assert.ok(request.xhr, 'XHR interface should exist on `xhr` property');
+					assert.ok(request.xhr,
+						'XHR interface should exist on `xhr` property');
 				});
 			});
 		});
@@ -320,7 +330,8 @@ define([
 			request.cleanup();
 
 			if (!request.cleaned) {
-				throw new Error('Request should have been cleaned up after suite execution.');
+				throw new Error(
+					'Request should have been cleaned up after suite execution.');
 			}
 		},
 
@@ -328,7 +339,8 @@ define([
 		'#getUrl (async)': function () {
 			// `getUrl` returns a promise
 			return request.getUrl(url).then(function (result) {
-				assert.equal(result.url, url, 'Result URL should be requested URL');
+				assert.equal(result.url, url,
+					'Result URL should be requested URL');
 				assert.isTrue(result.data.indexOf('next-generation') > -1,
 					'Result data should contain term "next-generation"');
 			});
@@ -339,22 +351,25 @@ define([
 			// test will time out after 1 second
 			var dfd = this.async(1000);
 
-			// dfd.callback resolves the promise as long as no errors are thrown from
-			// within the callback function
+			// dfd.callback resolves the promise as long as no errors are
+			// thrown from within the callback function
 			request.getUrlCallback(url, dfd.callback(function () {
-				assert.equal(result.url, url, 'Result URL should be requested URL');
+				assert.equal(result.url, url,
+					'Result URL should be requested URL');
 				assert.isTrue(result.data.indexOf('next-generation') > -1,
 					'Result data should contain term "next-generation"');
 			});
 
-			// no need to return the promise; calling `async` makes the test async
+			// no need to return the promise; calling `async` makes the test
+			// async
 		},
 
 		// nested suites work too
 		'xhr': {
 			// synchronous test
 			'sanity check': function () {
-				assert.ok(request.xhr, 'XHR interface should exist on `xhr` property');
+				assert.ok(request.xhr,
+					'XHR interface should exist on `xhr` property');
 			}
 		}
 	});
@@ -391,8 +406,9 @@ define([
 				.setFindTimeout(0)
 				.text()
 				.then(function (resultText) {
-					assert.ok(resultText.indexOf('"hello, world" completed successfully') > -1,
-						'When form is submitted, operation should complete successfully');
+					assert.ok(resultText.indexOf(
+						'"hello, world" completed successfully') > -1,
+						'On form submission, operation should complete successfully');
 				});
 		}
 	});
