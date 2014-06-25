@@ -4,7 +4,7 @@ For an example of a default Intern configuration, you may look at the included [
 
 **Note that some options have been changed or removed in Intern 2.** See the [Intern 2 release notes](https://github.com/theintern/intern/releases/2.0.0) for more information.
 
-## Configuration Options
+### Configuration Options
 
 #### capabilities
 
