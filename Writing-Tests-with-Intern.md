@@ -76,7 +76,7 @@ this.remote
 		.click()
 		.type('hello, world')
 	.end()
-</pre>
+```
 
 ### 3. Make assertions just like regular unit testing.
 
