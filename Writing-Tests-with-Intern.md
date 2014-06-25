@@ -58,17 +58,18 @@ In addition to regular unit tests, Intern supports a type of testing that can si
 ### 1. Load an HTML page into the remote environment
 
 Because the test code isn’t exposed to this remote environment at all, this HTML page should *include script tags for all necessary JavaScript*. Note that if a functional test needs to explicitly wait for certain widgets or elements on this HTML page to be rendered (or some other condition) before proceeding, the [pollUntil](http://theintern.github.io/leadfoot/pollUntil.html) promise helper can be used. This helper waits until a global variable is non-null before continuing with execution, and errors out if an optional timeout is exceeded.
-<pre>
+
+```js
 this.remote
 	.get(require.toUrl('./SomeTest.html'))
 	.then(pollUntil('return window.ready;', 5000));
-</pre>
+```
 
 ### 2. Use the methods available on the `remote` object to interact with the remote context.
 
-The `remote` object is a Leadfoot [Command](https://theintern.github.io/leadfoot/Command.html) object.
+The `remote` object is a Leadfoot [Command object](https://theintern.github.io/leadfoot/Command.html).
 
-<pre>
+```js
 this.remote
 	.get(require.toUrl('./fixture.html'))
 	.findById('operation')
@@ -77,10 +78,11 @@ this.remote
 	.end()
 </pre>
 
-### 3. Make assertions just like regular unit testing.</strong>
+### 3. Make assertions just like regular unit testing.
+
 Just like unit tests, functional tests support extensible assertions via the Chai Assertion Library. The [assert](http://chaijs.com/api/assert/) and [expect/should](http://chaijs.com/api/bdd/) assertion interfaces are exposed via the `intern/chai!assert`, `intern/chai!expect`, and `intern/chai!should` modules. See the [full Chai API documentation](http://chaijs.com/api/) for more information.
 
-<pre>
+```js
 this.remote
         .setFindTimeout(10000)
 	.findById('result')
@@ -88,7 +90,7 @@ this.remote
 	.then(function (resultText) {
 		assert.equal(resultText, 'hello world', 'When form is submitted, operation should complete successfully');
 	});
-</pre>
+```
 
 ## Testing non-AMD code
 
