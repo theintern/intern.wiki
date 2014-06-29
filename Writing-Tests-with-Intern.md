@@ -8,6 +8,15 @@ A test needs a way to verify some logic about the target being tested, such as w
 * `intern/chai!expect`
 * `intern/chai!should`
 
+As of Intern 2, it is also possible to use the [Chai as Promised](http://chaijs.com/plugins/chai-as-promised) plugin when writing functional tests by loading the Chai as Promised plugin into Chai:
+
+```js
+define([ 'intern/chai!', 'chai-as-promised' ], function (chai, chaiAsPromised) {
+  chai.use(chaiAsPromise);
+  chai.should();
+});
+```
+
 ## Asynchronous testing
 
 Asynchronous testing in Intern is based on promises. You may either return a promise from a test function (convenient for interfaces that already support promises) or call `this.async` from within a test function to enable asynchronous testing.
