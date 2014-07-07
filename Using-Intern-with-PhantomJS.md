@@ -5,6 +5,6 @@ While PhantomJS is not a suitable replacement for testing in real browsers, it i
 Using a local PhantomJS installation with Intern is very simple:
 
 1. In your Intern configuration, set `environments: [ { browserName: 'phantomjs' } ]` and `tunnel: 'NullTunnel'`
-2. Ensure that the directory containing the phantomjs executable is in your PATH.
-2. Start your local Selenium server.
+2. Ensure that the directory containing the phantomjs executable is in your PATH
+2. Start your local Selenium server
 3. Run `intern-runner config=path/to/config`
