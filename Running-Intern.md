@@ -40,7 +40,7 @@ The following arguments can be used when running Intern:
 <tr>
 <th scope="row"><code>suites</code></th>
 <td>Yes</td>
-<td>One or more module IDs that should be tested in lieu of the full list of suites in the configuration file. To specify multiple suites, simply provide the <code>suites</code> argument multiple times.</td>
+<td>One or more module IDs that should be tested in lieu of the full list of suites in the configuration file. To specify multiple suites, simply provide the <code>suites</code> argument multiple times. This property is equivalent to the <code>suites</code> configuration option, so only allows unit tests to be changed.</td>
 <td>browser, cli</td>
 </tr>
 </table>
