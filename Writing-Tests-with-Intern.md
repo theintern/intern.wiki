@@ -11,7 +11,7 @@ A test needs a way to verify some logic about the target being tested, such as w
 As of Intern 2, it is also possible to use the [Chai as Promised](http://chaijs.com/plugins/chai-as-promised) plugin when writing functional tests by loading the Chai as Promised plugin into Chai:
 
 ```js
-define([ 'intern/chai!', 'chai-as-promised' ], function (chai, chaiAsPromised) {
+define([ 'intern/chai!', 'intern/dojo/node!chai-as-promised' ], function (chai, chaiAsPromised) {
   chai.use(chaiAsPromise);
   chai.should();
 });
