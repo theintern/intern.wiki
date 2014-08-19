@@ -8,7 +8,7 @@ A test needs a way to verify some logic about the target being tested, such as w
 * `intern/chai!expect`
 * `intern/chai!should`
 
-As of Intern 2, it is also possible to use the [Chai as Promised](http://chaijs.com/plugins/chai-as-promised) plugin when writing functional tests by loading the Chai as Promised plugin into Chai:
+As of Intern 2, it is also possible to use the [Chai as Promised](http://chaijs.com/plugins/chai-as-promised) plugin when writing functional tests by loading the Chai as Promised plugin into Chai. First, install Chai as Promised to your project using npm (it does not come with Intern), then activate it like this:
 
 ```js
 define([ 'intern/chai!', 'intern/dojo/node!chai-as-promised' ], function (chai, chaiAsPromised) {
@@ -16,6 +16,8 @@ define([ 'intern/chai!', 'intern/dojo/node!chai-as-promised' ], function (chai, 
   chai.should();
 });
 ```
+
+Once Chai as Promised has been activated, it becomes available to the functional testing API (`this.remote`).
 
 ## Asynchronous testing
 
