@@ -55,6 +55,12 @@ An array of module IDs corresponding to individual functional test suites that y
 
 *Default:* `[]`
 
+#### grep
+
+A regular expression pattern that will be matched against full test IDs (<code>parent suite ID + ' - ' + test name</code>). Tests that do not match the pattern will be skipped during execution.
+
+*Default:* `/.*/`
+
 #### loader
 
 Configuration options for the AMD module loader. Any [AMD configuration options](https://github.com/amdjs/amdjs-api/wiki/Common-Config) supported by the loader specified by `useLoader` can be used here. By default, the Dojo 2 loader is the AMD loader in use.
