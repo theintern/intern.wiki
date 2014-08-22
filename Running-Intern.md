@@ -20,6 +20,17 @@ The following arguments can be used when running Intern:
 <td>browser, cli</td>
 </tr>
 <tr>
+<th scope="row"><code>functionalSuites</code> <i>(2.1)</i></th>
+<td>Yes</td>
+<td>One or more module IDs that should be tested in lieu of the full list of functional suites in the configuration file. To specify multiple suites, simply provide the <code>functionalSuites</code> argument multiple times. This property is equivalent to the <code>functionalSuites</code> configuration option, so only allows functional tests to be changed.</td>
+<td>runner cli</td>
+</tr>
+<th scope="row"><code>grep</code> <i>(2.1)</i></th>
+<td>Yes</td>
+<td>A regular expression pattern that will be matched against full test IDs (<code>parent suite ID + ' - ' + test name</code>). Tests that do not match the pattern will be skipped during execution. On the command-line, you may need to wrap the flag in quotes to avoid your shell attempting to auto-expand the regular expression.</td>
+<td>browser, cli</td>
+</tr>
+<tr>
 <th scope="row"><code>leaveRemoteOpen</code></th>
 <td>Yes</td>
 <td>When using <code>intern-runner</code>, the <code>leaveRemoteOpen</code> argument will prevent the remote browser instance from terminating at the end of a test run, in order to more easily enable the investigation of a browser’s state during test debugging.</td>
