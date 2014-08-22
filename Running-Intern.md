@@ -27,7 +27,7 @@ The following arguments can be used when running Intern:
 </tr>
 <th scope="row"><code>grep</code> <i>(2.1)</i></th>
 <td>Yes</td>
-<td>A regular expression pattern that will be matched against full test IDs (<code>parent suite ID + ' - ' + test name</code>). Tests that do not match the pattern will be skipped during execution. On the command-line, you may need to wrap the flag in quotes to avoid your shell attempting to auto-expand the regular expression.</td>
+<td>A regular expression pattern string that will be passed to <code>new RegExp</code> and matched against full test IDs (<code>parent suite ID + ' - ' + test name</code>). Tests that do not match the pattern will be skipped during execution. On the command-line, you may need to wrap the flag in quotes to avoid your shell attempting to auto-expand the regular expression.</td>
 <td>browser, cli</td>
 </tr>
 <tr>
