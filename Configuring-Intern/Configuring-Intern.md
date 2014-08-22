@@ -55,7 +55,7 @@ An array of module IDs corresponding to individual functional test suites that y
 
 *Default:* `[]`
 
-#### grep
+#### grep <i>(2.1+)</i>
 
 A regular expression pattern that will be matched against full test IDs (<code>parent suite ID + ' - ' + test name</code>). Tests that do not match the pattern will be skipped during execution.
 
@@ -119,7 +119,7 @@ An array of module IDs corresponding to individual unit test suites that you wan
 
 *Default:* `[]`
 
-#### tunnel
+#### tunnel <i>(2.0+)</i>
 
 A Dig Dug tunnel name (for tunnels in [Dig Dug](https://theintern.github.io/digdug/)) or complete module ID (for a custom tunnel) that should be used to tunnel WebDriver traffic to a remote WebDriver service (like BrowserStack or Sauce Labs).
 
@@ -129,7 +129,7 @@ The 'NullTunnel' tunnel will create no tunnel, and is suitable for use with an e
 
 *Default:* `'NullTunnel'`
 
-#### tunnelOptions
+#### tunnelOptions <i>(2.0+)</i>
 
 Additional options to pass to the WebDriver tunnel. Valid tunnel options for each type of tunnel can be found in the [Dig Dug documentation](https://theintern.github.io/digdug/).
 
