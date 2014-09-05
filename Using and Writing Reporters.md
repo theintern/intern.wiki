@@ -32,7 +32,7 @@ The following reporters are included in a standard Intern installation and can b
 <tr>
 <th scope="row">html</th>
 <td>client (browser)</td>
-<td>This reporter generates a basic HTML report of unit test results.</td>
+<td><i>New in Intern 2.1</i> This reporter generates a basic HTML report of unit test results.</td>
 </tr>
 
 <tr>
@@ -44,7 +44,7 @@ The following reporters are included in a standard Intern installation and can b
 <tr>
 <th scope="row">lcovhtml</th>
 <td>client (Node.js), runner</td>
-<td><i>New in Intern 2.1</i> This reporter generates a set of illustrated HTML reports from collated coverage data.</td>
+<td>This reporter generates a set of illustrated HTML reports from collated coverage data.</td>
 </tr>
 
 <tr>
