@@ -36,6 +36,12 @@ The following reporters are included in a standard Intern installation and can b
 </tr>
 
 <tr>
+<th scope="row">junit</th>
+<td>client (Node.js), runner</td>
+<td><i>New in Intern 2.1</i> This reporter generates a JUnit “compatible” XML file of unit test results.</td>
+</tr>
+
+<tr>
 <th scope="row">lcov</th>
 <td>client (Node.js), runner</td>
 <td>This reporter generates an <code>lcov.info</code> from collated coverage data.</td>
