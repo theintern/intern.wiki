@@ -242,6 +242,13 @@ define([
 </tr>
 
 <tr>
+<th scope="row">/test/skip</th>
+<td>client, runner</td>
+<td><code>test</code> - A Test instance</td>
+<td><i>New in Intern 2.1</i> This topic is published when a test is skipped.</td>
+</tr>
+
+<tr>
 <th scope="row">/test/start</th>
 <td>client, runner</td>
 <td><code>test</code> - A Test instance</td>
