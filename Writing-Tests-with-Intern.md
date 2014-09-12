@@ -19,15 +19,7 @@ define([ 'intern/chai!', 'intern/dojo/node!chai-as-promised' ], function (chai, 
 
 Once Chai as Promised has been activated, it becomes available to the functional testing API (`this.remote`).
 
-## Asynchronous testing
-
-Asynchronous testing in Intern is based on promises. You may either return a promise from a test function (convenient for interfaces that already support promises) or call `this.async` from within a test function to enable asynchronous testing.
-
-### Returning a promise
-
-If your test returns a promise (any object with a `then` function), it is understood that your test is asynchronous. Resolving the promise indicates a passing test, and rejecting the promise indicates a failed test. The test will also fail if the promise is not fulfilled within the `timeout` of the test (the default is 30 seconds; set `this.timeout` to change the value).
-
-### Calling `this.skip()` (2.1+)
+## Skipping tests (2.1+)
 
 All tests have a `skip` method that can be used to skip the test if it should not be executed for some reason. For example:
 
@@ -51,6 +43,16 @@ define([
 ```
 
 Note that calling `this.skip` halts execution of the rest of the function, so it is not necessary to return after calling it.
+
+You can also skip tests that do not match a regular expression by setting the `grep` configuration option, or the `grep` command-line flag. See the [[Configuring Intern]] and [[Running Intern]] wiki pages for more information.
+
+## Asynchronous testing
+
+Asynchronous testing in Intern is based on promises. You may either return a promise from a test function (convenient for interfaces that already support promises) or call `this.async` from within a test function to enable asynchronous testing.
+
+### Returning a promise
+
+If your test returns a promise (any object with a `then` function), it is understood that your test is asynchronous. Resolving the promise indicates a passing test, and rejecting the promise indicates a failed test. The test will also fail if the promise is not fulfilled within the `timeout` of the test (the default is 30 seconds; set `this.timeout` to change the value).
 
 ### Calling `this.async()`
 
