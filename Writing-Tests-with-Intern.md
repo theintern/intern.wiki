@@ -95,12 +95,22 @@ In addition to regular unit tests, Intern supports a type of testing that can si
 
 ### 1. Load an HTML page into the remote environment
 
-Because the test code isn’t exposed to this remote environment at all, this HTML page should *include script tags for all necessary JavaScript*. Note that if a functional test needs to explicitly wait for certain widgets or elements on this HTML page to be rendered (or some other condition) before proceeding, the [pollUntil](http://theintern.github.io/leadfoot/pollUntil.html) promise helper can be used. This helper waits until a global variable is non-null before continuing with execution, and errors out if an optional timeout is exceeded.
+Because the test code isn’t exposed to this remote environment at all, this HTML page should *include script tags for all necessary JavaScript*. Note that if a functional test needs to explicitly wait for certain widgets or elements on this HTML page to be rendered (or some other condition) before proceeding, the [pollUntil](http://theintern.github.io/leadfoot/pollUntil.html) promise helper from the Leadfoot package can be used. This helper waits until a global variable is non-null before continuing with execution, and errors out if an optional timeout is exceeded. After installing Leadfoot into your project with `npm install leadfoot --save-dev`, simply load and use the helper in your own code:
 
 ```js
-this.remote
-	.get(require.toUrl('./SomeTest.html'))
-	.then(pollUntil('return window.ready;', 5000));
+define([
+	'intern!object',
+	'intern/dojo/node!leadfoot/helpers/pollUntil'
+], function (registerSuite, pollUntil) {
+
+	registerSuite({
+		'a test': function () {
+		return this.remote
+			.get(require.toUrl('./SomeTest.html'))
+			.then(pollUntil('return window.ready;', 5000));
+		}
+	});
+});
 ```
 
 ### 2. Use the methods available on the `remote` object to interact with the remote context.
