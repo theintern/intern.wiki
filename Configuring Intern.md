@@ -15,6 +15,8 @@ A set of default capabilities that will be applied to all environments being tes
 * [Sauce Labs capabilities](https://docs.saucelabs.com/reference/test-configuration/#webdriver-api) and [platforms](https://saucelabs.com/platforms)
 * [TestingBot capabilities](https://testingbot.com/support/other/test-options) and [platforms](https://testingbot.com/support/getting-started/browsers.html)
 
+Please note that extra options for ChromeDriver are specified as `capabilities: { chromeOptions: { /* options here */ } }`.
+
 The `name` capability will be filled in with the module ID of the configuration file being used. The `build` capability will be filled in with the current commit ID from the `TRAVIS_COMMIT` environment variable automatically, if it exists.
 
 *Default:* `{ name: <config module ID>, 'idle-timeout': 60 }`
