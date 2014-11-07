@@ -8,3 +8,5 @@ Using a local PhantomJS installation with Intern is very simple:
 2. Ensure that the directory containing the phantomjs executable is in your PATH
 2. Start your local Selenium server
 3. Run `intern-runner config=path/to/config`
+
+Note that you use PhantomJS through Selenium rather than starting it directly with `phantomjs --webdriver=port`. At least up to PhantomJS version 1.9.8, there's [a bug](https://github.com/ariya/phantomjs/issues/11421) in the webdriver server used by PhantomJS that prevents Intern from communicating with it directly.
