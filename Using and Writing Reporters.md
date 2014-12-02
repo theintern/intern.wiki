@@ -54,6 +54,12 @@ The following reporters are included in a standard Intern installation and can b
 </tr>
 
 <tr>
+<th scope="row">pretty</th>
+<td>client (Node.js) + runner</td>
+<td><i>New in Intern 2.2</i> This reporter displays test progress across one or more environments with progress bars while testing is in progress. After all tests are finished, a sorted list of all tests is output along with an overall code coverage summary.</td>
+</tr>
+
+<tr>
 <th scope="row">runner</th>
 <td>runner</td>
 <td>This reporter outputs information to the console about the current state of the runner, code coverage and test results for each environment tested, and a total test result.</td>
