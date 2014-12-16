@@ -129,7 +129,7 @@ A Dig Dug tunnel name (for tunnels in [Dig Dug](https://theintern.github.io/digd
 
 Currently valid options are 'NullTunnel', 'BrowserStackTunnel', 'SauceLabsTunnel', and 'TestingBotTunnel'.
 
-The 'NullTunnel' tunnel will create no tunnel, and is suitable for use with an existing Selenium server that does not need to be tunnelled (like a local Selenium server or Selenium Grid installation).
+The 'NullTunnel' tunnel will create no tunnel, and is suitable for use with an existing Selenium server that does not need to be tunnelled (like your own Selenium server or Selenium Grid installation).
 
 *Default:* `'NullTunnel'`
 
