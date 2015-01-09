@@ -6,6 +6,7 @@ Welcome to the Intern documentation! If you can’t find what you are looking fo
 * [Integration Examples (jQuery, Dojo, Ember, Angular, etc.)](https://github.com/theintern/intern-examples)
 * [[Configuring Intern]]
 * [[Writing Tests with Intern]]
+* [Creating Page Objects for functional tests](https://gist.github.com/csnover/f80e370fe500b3dd6934)
 * [Intern 1 Functional Testing API](https://github.com/admc/wd/blob/v0.2.2/doc/jsonwire-full-mapping.md) _(NOTE: Intern converts callbacks into promises, so ignore the callback signatures)_
 * [Intern 2 Functional Testing API](https://theintern.github.com/leadfoot/Command.html)
 * [[Running Intern]]
