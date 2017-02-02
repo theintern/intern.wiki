@@ -2,6 +2,7 @@
 
 * [ ] [Support additional CI services](https://github.com/theintern/intern/issues/711)
 * [ ] [Security testing plugin](https://github.com/theintern/intern/issues/702)
+* [ ] [Nyan cat reporter](https://github.com/theintern/intern/issues/689)
 
 # Intern 4
 
