@@ -7,4 +7,6 @@
 * [ ] (in progress) Use static module resolution
 * [ ] Intern 3.x compatibility wrappers
 
-See [Releases](https://github.com/theintern/intern/releases) for information on previous versions of Intern
+# Earlier releases 
+
+* [ ] See [Releases](https://github.com/theintern/intern/releases) for information on previous versions of Intern
