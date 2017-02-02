@@ -22,8 +22,8 @@
 * [ ] Intern 3.x compatibility wrappers
 * [ ] Documentation updates
 * [ ] Update version of Istanbul to native source maps support
-* [ ] Cucumber integration
-* [ ] Testing sandbox
+* [ ] [Cucumber integration](https://github.com/theintern/intern/issues/81)
+* [ ] [Testing sandbox](https://github.com/theintern/intern/pull/656)
 
 # Earlier releases 
 
