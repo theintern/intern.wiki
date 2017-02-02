@@ -1,9 +1,12 @@
-# Milestone Post-Beta
+# Intern 4
 
-* [ ] Finish `dojo/dataviz`
-* [ ] Finish `dgrid 2`
+* [ ] `in progress` Remove the loader from Intern's purview
+* [x] TypeScript refactor to support easier testing of ES6+ and TS code
+* [ ] `in progress` Simplify architecture where possible
+* [ ] `in progress` Improve naming conventions
+* [ ] `in progress` Use static module resolution
+* [ ] Intern 3.x compatibility wrappers
 
-# Milestone 2017.03
+# Earlier releases 
 
-* [ ] `dojo/app` Scene management beta
-* [ ] `dojo/app` Review in context of recent widget refactor
+* [x] See [Releases](https://github.com/theintern/intern/releases) for information on previous versions of Intern
